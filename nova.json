@@ -1,0 +1,92 @@
+{
+	"$schema": "https://nova.loremus.gay/nova.json",
+	"name": "Pineapple",
+	"tagline": "Typesafe side-effect and error handling for TypeScript",
+	"description": {
+		"project": "Pineapple is a small TypeScript result library that replaces exception- and convention-based error handling with strongly typed success and failure values.",
+		"technical": "A generic PineApple<T, E> wrapper uses a discriminated success union, const generics, tuple inference, mapped types, and Promise-aware operations to preserve success values and structured error types throughout synchronous and asynchronous workflows."
+	},
+	"urls": {
+		"repository": "https://github.com/Loremus299/pineapple",
+		"homepage": "https://github.com/Loremus299/pineapple#readme",
+		"npm": "https://www.npmjs.com/package/@loremus299/pineapple",
+		"issues": "https://github.com/Loremus299/pineapple/issues"
+	},
+	"tech": [
+		"TypeScript",
+		"TypeScript 7",
+		"tsdown",
+		"ESM",
+		"CommonJS",
+		"NodeNext",
+		"ES2022"
+	],
+	"highlights": [
+		"Typed success and failure outcomes with discriminated union types",
+		"Structured error kinds with preserved literal types",
+		"Rich synchronous and Promise-aware mapping and chaining APIs",
+		"Tuple-preserving settlement of multiple PineApple values",
+		"Typed recovery and exhaustive error consumption",
+		"Dual ESM and CommonJS distribution with declaration files"
+	],
+	"features": [
+		{
+			"name": "Typed outcomes",
+			"description": "Represents operations as success values or structured error values without throwing exceptions.",
+			"implementation": "PineType<T, E> is a discriminated union, while PineApple<T, E> exposes construction and transformation methods over that union.",
+			"tech": ["TypeScript", "Discriminated unions", "Generics"]
+		},
+		{
+			"name": "Attempt helpers",
+			"description": "Captures thrown values and converts them into predictable structured failures.",
+			"implementation": "attempt and promise.attempt catch exceptions and create { kind, cause } errors while preserving unknown thrown values.",
+			"tech": ["TypeScript", "Async/await", "Error handling"]
+		},
+		{
+			"name": "Result transformations",
+			"description": "Provides side-effect and transformation operations for success and failure branches.",
+			"implementation": "onOk, onError, mapOk, mapError, chainOk, and chainError preserve, transform, or recover PineApple values.",
+			"tech": ["TypeScript", "Functional composition", "Union types"]
+		},
+		{
+			"name": "Promise operations",
+			"description": "Allows PineApple workflows to interact with Promise-returning callbacks.",
+			"implementation": "The promise getter exposes async versions of mapping and chaining operations, while promise.attempt and promise.settle provide static async helpers.",
+			"tech": ["TypeScript", "Promises", "Async/await"]
+		},
+		{
+			"name": "Settlement",
+			"description": "Collects multiple synchronous or asynchronous PineApple outcomes into tuple-shaped results.",
+			"implementation": "settle and promise.settle infer separate success and error tuple types, retain values by position, and produce a SettlementError if one operation fails.",
+			"tech": [
+				"TypeScript",
+				"Const generics",
+				"Mapped types",
+				"Tuple inference"
+			]
+		},
+		{
+			"name": "Array element extraction",
+			"description": "Safely extracts array elements while carrying index failures through the same result system.",
+			"implementation": "nth uses a polymorphic this parameter and produces an IndexOutOfBounds error containing the requested index and array length.",
+			"tech": ["TypeScript", "Array methods", "Polymorphic this"]
+		},
+		{
+			"name": "Error consumption",
+			"description": "Converts a known error union into application-specific consumed objects.",
+			"implementation": "consume requires one callback per error kind and replaces the original error union with a Consumed error carrying the callback result.",
+			"tech": ["TypeScript", "Mapped types", "Extract", "Exhaustive handling"]
+		},
+		{
+			"name": "Dual-module distribution",
+			"description": "Publishes the library for both modern module and legacy CommonJS consumers.",
+			"implementation": "tsdown generates ESM and CommonJS bundles with matching .d.mts and .d.cts declaration files.",
+			"tech": ["tsdown", "ESM", "CommonJS", "Declaration files"]
+		}
+	],
+	"status": "maintained",
+	"presentation": {
+		"poster": "https://opengraph.githubassets.com/1/Loremus299/pineapple",
+		"logo": "https://avatars.githubusercontent.com/Loremus299"
+	}
+}
