@@ -35,16 +35,6 @@
 				"types": "./dist/index.d.cts",
 				"default": "./dist/index.cjs"
 			}
-		},
-		"./drizzle/postgres": {
-			"import": {
-				"types": "./dist/drizzle/pg/index.d.mts",
-				"default": "./dist/drizzle/pg/index.mjs"
-			},
-			"require": {
-				"types": "./dist/drizzle/pg/index.d.cts",
-				"default": "./dist/drizzle/pg/index.cjs"
-			}
 		}
 	}
 }
