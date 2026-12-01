@@ -1,3 +1,8 @@
+---
+name: pineapple,
+description: Typescript library for error handling and side effects.
+---
+
 # PineApple
 
 PineApple is a TypeScript library for type-safe error handling and side effects, inspired by Rust's Result enum. It treats errors as first-class values rather than exceptions, making error handling explicit, composable, and type-safe. This library should be used as the **primary error handling mechanism** throughout your codebase.
@@ -414,22 +419,22 @@ async function login(email: string, password: string) {
    - **Debugging easier** - Each step is a separate variable you can inspect
    - **Logging clearer** - Log each step independently
    - **Error handling simpler** - Handle errors at each step individually
-   
+
    ```typescript
    // GOOD: Sequential steps with logging
    const step1 = PineApple.attempt(step1Fn, "Step1");
-   
+
    if (step1.success) {
-     console.log(`Step1 completed: ${step1.data}`);
-     const step2 = PineApple.attempt(step2Fn, "Step2");
-     if (step2.success) {
-       console.log(`Step2 completed: ${step2.data}`);
-       // continue...
-     } else {
-       console.error(`Step2 failed: ${JSON.stringify(step2.error)}`);
-     }
+   	console.log(`Step1 completed: ${step1.data}`);
+   	const step2 = PineApple.attempt(step2Fn, "Step2");
+   	if (step2.success) {
+   		console.log(`Step2 completed: ${step2.data}`);
+   		// continue...
+   	} else {
+   		console.error(`Step2 failed: ${JSON.stringify(step2.error)}`);
+   	}
    } else {
-     console.error(`Step1 failed: ${JSON.stringify(step1.error)}`);
+   	console.error(`Step1 failed: ${JSON.stringify(step1.error)}`);
    }
    ```
 
@@ -446,14 +451,14 @@ async function login(email: string, password: string) {
 9. **Log errors with full context** - Include step name, error kind, and any relevant data for better debugging:
    ```typescript
    if (errorResult.success) {
-     console.log(`Operation succeeded: ${JSON.stringify(errorResult.data)}`);
+   	console.log(`Operation succeeded: ${JSON.stringify(errorResult.data)}`);
    } else {
-     console.error(`Operation failed:`, {
-       step: "MyOperation",
-       errorKind: errorResult.error.kind,
-       details: JSON.stringify(errorResult.error),
-       timestamp: new Date().toISOString()
-     });
+   	console.error(`Operation failed:`, {
+   		step: "MyOperation",
+   		errorKind: errorResult.error.kind,
+   		details: JSON.stringify(errorResult.error),
+   		timestamp: new Date().toISOString(),
+   	});
    }
    ```
 
@@ -588,18 +593,11 @@ import PineApple from "@loremus299/pineapple";
 
 // Chain steps with error transformation
 const result = PineApple.attempt(initialOperation, "InitOp")
-  .chainError(err => PineApple.attempt(
-    () => fallbackOperation(err),
-    "Fallback"
-  ))
-  .chainOk(value => PineApple.attempt(
-    () => processValue(value),
-    "Process"
-  ))
-  .chainError(err => PineApple.attempt(
-    () => retryOperation(err),
-    "Retry"
-  ));
+	.chainError((err) =>
+		PineApple.attempt(() => fallbackOperation(err), "Fallback"),
+	)
+	.chainOk((value) => PineApple.attempt(() => processValue(value), "Process"))
+	.chainError((err) => PineApple.attempt(() => retryOperation(err), "Retry"));
 ```
 
 ### Pattern 4: Success Transformation Chain
@@ -609,7 +607,7 @@ import PineApple from "@loremus299/pineapple";
 
 // Chain success transformations
 const result = PineApple.attempt(getInitialData, "GetData")
-  .mapOk(data => processData(data))
-  .chainOk(processed => saveResult(processed))
-  .onOk((saved) => console.log("Saved successfully"));
+	.mapOk((data) => processData(data))
+	.chainOk((processed) => saveResult(processed))
+	.onOk((saved) => console.log("Saved successfully"));
 ```
