@@ -307,6 +307,30 @@ if (raw.success) {
 }
 ```
 
+### throw() - Convert Back to Try/Catch
+
+Unwraps the PineApple: returns the data on success, throws on failure. Use it at the boundary with external code that expects a function to throw instead of returning a result (query libraries, test runners, framework callbacks). The thrown value is the error object **without** its `kind` property.
+
+```typescript
+import PineApple from "@loremus299/pineapple";
+
+const parsed = PineApple.attempt(() => JSON.parse(input), "ParseError");
+
+const value = parsed.throw();
+// Success: returns the parsed data
+// Failure: throws { cause: unknown } (the error minus `kind`)
+```
+
+```typescript
+// An external library that reports failures by catching thrown errors
+const query = useQuery({
+	queryKey: ["user"],
+	queryFn: async () => (await fetchUser()).throw(),
+});
+```
+
+Prefer `consume()`, `onError()` or checking `outcome.success` inside your own code. Reserve `throw()` for the edges where something else needs the exception.
+
 ## Async Instance Methods (PineApple.promise.\*)
 
 All instance methods have async variants available via the `.promise` property.

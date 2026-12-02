@@ -250,6 +250,14 @@ export default class PineApple<T, const E extends PineError> {
 		});
 	}
 
+	public throw() {
+		if (!this.outcome.success) {
+			const { kind, ...rest } = this.outcome.error;
+			throw rest;
+		}
+		return this.outcome.data;
+	}
+
 	public get outcome(): PineType<T, E> {
 		return this.value;
 	}
