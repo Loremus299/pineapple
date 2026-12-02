@@ -442,25 +442,6 @@ async function login(email: string, password: string) {
 3. **Prefer sequential steps over long chains** - Create separate PineApple variables for each step. This makes:
    - **Debugging easier** - Each step is a separate variable you can inspect
    - **Logging clearer** - Log each step independently
-   - **Error handling simpler** - Handle errors at each step individually
-
-   ```typescript
-   // GOOD: Sequential steps with logging
-   const step1 = PineApple.attempt(step1Fn, "Step1");
-
-   if (step1.success) {
-   	console.log(`Step1 completed: ${step1.data}`);
-   	const step2 = PineApple.attempt(step2Fn, "Step2");
-   	if (step2.success) {
-   		console.log(`Step2 completed: ${step2.data}`);
-   		// continue...
-   	} else {
-   		console.error(`Step2 failed: ${JSON.stringify(step2.error)}`);
-   	}
-   } else {
-   	console.error(`Step1 failed: ${JSON.stringify(step1.error)}`);
-   }
-   ```
 
 4. **Use settle() for batch operations** - Combine multiple operations into one result
 
